@@ -20,7 +20,7 @@ export function EtapeType() {
   const options = TYPES_TIERS.filter((v) => relais || v === 'enfant_mineur' || v === 'parent_decede');
   return (
     <View style={styles.pile}>
-      <Choix valeur={type} onChange={(v) => setValue('type', v)} options={options.map((v) => ({ valeur: v, libelle: t(`tiers.types.${v}`) }))} />
+      <Choix grille valeur={type} onChange={(v) => setValue('type', v)} options={options.map((v) => ({ valeur: v, libelle: t(`tiers.types.${v}`) }))} />
       {type === 'aine' ? (
         <Case coche={present} onChange={(v) => setValue('present_lors_saisie', v)}>
           {t('tiers.present')}

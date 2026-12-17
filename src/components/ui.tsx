@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Modal,
   Pressable,
+  type StyleProp,
   StyleSheet,
   Text,
   type TextProps,
@@ -10,6 +11,7 @@ import {
   type TextInputProps,
   View,
   type ViewProps,
+  type ViewStyle,
 } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -214,8 +216,11 @@ export function Choix<V extends string>({
   options,
   valeur,
   onChange,
+  grille,
 }: {
   label?: string;
+  /** Options en 2 colonnes de même largeur, texte centré. */
+  grille?: boolean;
   options: { valeur: V; libelle: string }[];
   valeur: V | null;
   onChange: (v: V) => void;
@@ -242,9 +247,10 @@ export function Choix<V extends string>({
               }}
               style={[
                 styles.pastille,
+                grille && styles.pastilleGrille,
                 { borderColor: actif ? c.primary : c.bordure, backgroundColor: actif ? c.primary : c.surface },
               ]}>
-              <T v="petit" gras={actif} couleur={actif ? c.surPrimary : c.text}>
+              <T v="petit" gras={actif} couleur={actif ? c.surPrimary : c.text} style={grille ? styles.texteCentre : undefined}>
                 {o.libelle}
               </T>
             </Pressable>
@@ -272,11 +278,11 @@ export function Case({ coche, onChange, children }: { coche: boolean; onChange: 
 }
 
 /** Dot coloré + texte courant : le contraste reste bon quel que soit le statut. */
-export const Badge = memo(function Badge({ statut }: { statut: StatutLien }) {
+export const Badge = memo(function Badge({ statut, style }: { statut: StatutLien; style?: StyleProp<ViewStyle> }) {
   const { c } = useTheme();
   const couleur = couleurStatut(c, statut);
   return (
-    <View style={[styles.badge, { backgroundColor: couleur + '26' }]}>
+    <View style={[styles.badge, { backgroundColor: couleur + '26' }, style]}>
       <View style={[styles.point, { backgroundColor: couleur }]} />
       <T v="petit" gras>
         {t(`statuts.${statut}`)}
@@ -377,6 +383,8 @@ const styles = StyleSheet.create({
   champ: { gap: espace.xs },
   saisie: { minHeight: 52, borderWidth: 1, borderRadius: rayon.m, paddingHorizontal: espace.m },
   choix: { flexDirection: 'row', flexWrap: 'wrap', gap: espace.s },
+  pastilleGrille: { flexBasis: '45%', flexGrow: 1, alignItems: 'center', paddingVertical: espace.s },
+  texteCentre: { textAlign: 'center' },
   pastille: { minHeight: 44, paddingHorizontal: espace.m, borderWidth: 1, borderRadius: rayon.m, justifyContent: 'center' },
   case: { flexDirection: 'row', gap: espace.s + 4, alignItems: 'center', minHeight: 44 },
   boite: { width: 28, height: 28, borderWidth: 2, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },

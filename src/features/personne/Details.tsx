@@ -87,9 +87,9 @@ function Proches({ titre, liste }: { titre: string; liste: ProcheFamille[] }) {
           accessibilityRole="button"
           onPress={() => router.push(`/personne/${m.personne.id}`)}
           style={[styles.proche, { borderColor: c.bordure }]}>
-          <T style={styles.flex}>{m.personne.nom_complet}</T>
-          {m.statut && m.statut !== 'valide' ? <Badge statut={m.statut} /> : null}
-          <T couleur={c.primary}>›</T>
+          <T style={styles.flex} numberOfLines={2}>{m.personne.nom_complet}</T>
+          {m.statut && m.statut !== 'valide' ? <Badge statut={m.statut} style={styles.centre} /> : null}
+          <T couleur={c.primary} style={styles.chevron}>›</T>
         </Pressable>
       ))}
     </View>
@@ -130,5 +130,7 @@ const styles = StyleSheet.create({
   initiales: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   ligne: { gap: 2, paddingVertical: 2 },
   pile: { gap: espace.xs },
-  proche: { flexDirection: 'row', alignItems: 'center', gap: espace.s, minHeight: 48, paddingHorizontal: espace.s, borderBottomWidth: StyleSheet.hairlineWidth },
+  centre: { alignSelf: 'center' },
+  chevron: { width: 16, textAlign: 'center' },
+  proche: { flexDirection: 'row', alignItems: 'center', gap: espace.s, minHeight: 48, paddingHorizontal: espace.s, paddingVertical: espace.xs, borderBottomWidth: StyleSheet.hairlineWidth },
 });
